@@ -1,0 +1,40 @@
+# Out-of-tree builds, editor settings and profiling output
+/build*/
+**/build/
+cmake-build-*/
+CMakeLists.txt.user*
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.exe
+*.user
+.qtc*/
+.vscode/
+.idea/
+__pycache__/
+massif.out*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Cluster jobs and generated search data
+Run_datas/
+Logs/
+Stacks/
+Data/
+Debug data/
+*.log
+*.out
+*.err
+*.zip
+*.tgz
+*.tar*
+slurm-*
+block_search_*.txt
+remote_*.sh
+*.csv
+!tests/saved_points.csv
+!docs/block-14.csv

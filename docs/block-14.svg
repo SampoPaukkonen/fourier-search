@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="486" viewBox="0 0 828 486" role="img" aria-labelledby="time-title time-desc">
+<title id="time-title">Recorded iteration hours by depth for the two large parts of block 14</title>
+<desc id="time-desc">The two parts have similar timings up to depth 38. At depth 46 alone, part 14.2 has 201.53 hours, exceeding the 86.10 hours recorded across all depths of part 14.1. Dashes indicate no recorded iterations.</desc>
+<rect width="828" height="486" fill="#fafbf9"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="31" fill="#132c3b" font-weight="600" font-size="21" text-anchor="start">Iteration time by depth</text>
+<text x="806" y="31" fill="#526469" font-weight="400" font-size="16" text-anchor="end">Hours summed across runs</text>
+<text x="22" y="72" fill="#526469" font-weight="400" font-size="15" text-anchor="start">Depth</text>
+<rect x="98" y="82" width="1.000" height="351" fill="#d4dddc"/>
+<text x="98" y="72" fill="#526469" font-weight="400" font-size="14" text-anchor="middle">0</text>
+<rect x="219" y="82" width="1.000" height="351" fill="#d4dddc"/>
+<text x="219" y="72" fill="#526469" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<rect x="340" y="82" width="1.000" height="351" fill="#d4dddc"/>
+<text x="340" y="72" fill="#526469" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<rect x="461" y="82" width="1.000" height="351" fill="#d4dddc"/>
+<text x="461" y="72" fill="#526469" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<rect x="582" y="82" width="1.000" height="351" fill="#d4dddc"/>
+<text x="582" y="72" fill="#526469" font-weight="400" font-size="14" text-anchor="middle">200</text>
+<rect x="626" y="60" width="14.000" height="12" fill="#196269"/>
+<text x="701" y="72" fill="#196269" font-weight="600" font-size="16" text-anchor="end">14.1</text>
+<rect x="726" y="60" width="14.000" height="12" fill="#b0441a"/>
+<text x="801" y="72" fill="#b0441a" font-weight="600" font-size="16" text-anchor="end">14.2</text>
+<text x="42" y="106" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">32</text>
+<rect x="98" y="89" width="10.430" height="10" fill="#196269"/>
+<text x="701" y="106" fill="#196269" font-weight="400" font-size="16" text-anchor="end">4.31</text>
+<rect x="98" y="103" width="6.402" height="10" fill="#b0441a"/>
+<text x="801" y="106" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">2.65</text>
+<text x="42" y="145" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">34</text>
+<rect x="98" y="128" width="17.593" height="10" fill="#196269"/>
+<text x="701" y="145" fill="#196269" font-weight="400" font-size="16" text-anchor="end">7.27</text>
+<rect x="98" y="142" width="16.048" height="10" fill="#b0441a"/>
+<text x="801" y="145" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">6.63</text>
+<text x="42" y="184" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">36</text>
+<rect x="98" y="167" width="38.605" height="10" fill="#196269"/>
+<text x="701" y="184" fill="#196269" font-weight="400" font-size="16" text-anchor="end">15.95</text>
+<rect x="98" y="181" width="35.452" height="10" fill="#b0441a"/>
+<text x="801" y="184" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">14.65</text>
+<text x="42" y="223" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">38</text>
+<rect x="98" y="206" width="88.707" height="10" fill="#196269"/>
+<text x="701" y="223" fill="#196269" font-weight="400" font-size="16" text-anchor="end">36.66</text>
+<rect x="98" y="220" width="81.261" height="10" fill="#b0441a"/>
+<text x="801" y="223" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">33.58</text>
+<text x="42" y="262" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">40</text>
+<rect x="98" y="245" width="28.098" height="10" fill="#196269"/>
+<text x="701" y="262" fill="#196269" font-weight="400" font-size="16" text-anchor="end">11.61</text>
+<rect x="98" y="259" width="28.287" height="10" fill="#b0441a"/>
+<text x="801" y="262" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">11.69</text>
+<text x="42" y="301" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">42</text>
+<rect x="98" y="284" width="23.060" height="10" fill="#196269"/>
+<text x="701" y="301" fill="#196269" font-weight="400" font-size="16" text-anchor="end">9.53</text>
+<rect x="98" y="298" width="109.888" height="10" fill="#b0441a"/>
+<text x="801" y="301" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">45.41</text>
+<text x="42" y="340" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">44</text>
+<rect x="98" y="323" width="1.873" height="10" fill="#196269"/>
+<text x="701" y="340" fill="#196269" font-weight="400" font-size="16" text-anchor="end">0.77</text>
+<rect x="98" y="337" width="340.645" height="10" fill="#b0441a"/>
+<text x="801" y="340" fill="#b0441a" font-weight="600" font-size="16" text-anchor="end">140.76</text>
+<text x="42" y="379" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">46</text>
+<text x="701" y="379" fill="#196269" font-weight="400" font-size="16" text-anchor="end">—</text>
+<rect x="98" y="376" width="487.699" height="10" fill="#b0441a"/>
+<text x="801" y="379" fill="#b0441a" font-weight="600" font-size="16" text-anchor="end">201.53</text>
+<text x="42" y="418" fill="#132c3b" font-weight="600" font-size="16" text-anchor="middle">48</text>
+<text x="701" y="418" fill="#196269" font-weight="400" font-size="16" text-anchor="end">—</text>
+<rect x="98" y="415" width="65.020" height="10" fill="#b0441a"/>
+<text x="801" y="418" fill="#b0441a" font-weight="400" font-size="16" text-anchor="end">26.87</text>
+<text x="22" y="474" fill="#526469" font-weight="400" font-size="14" text-anchor="start">A dash indicates no recorded iterations at that depth.</text>
+</g>
+</svg>

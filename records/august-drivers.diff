@@ -1,0 +1,150 @@
+--- a/sum_product_tree/block_search_1.cpp
++++ b/sum_product_tree/block_search_1.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(1, 5760);
++    continuation_block_search(1, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_10.cpp
++++ b/sum_product_tree/block_search_10.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(10, 5760);
++    continuation_block_search(10, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_11.cpp
++++ b/sum_product_tree/block_search_11.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(11, 960);
++    continuation_block_search(11, 960);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_12.cpp
++++ b/sum_product_tree/block_search_12.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(12, 960);
++    continuation_block_search(12, 960);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_13.cpp
++++ b/sum_product_tree/block_search_13.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(13, 960);
++    continuation_block_search(13, 960);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_14.cpp
++++ b/sum_product_tree/block_search_14.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(14, 960);
++    continuation_block_search(14, 960);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_15.cpp
++++ b/sum_product_tree/block_search_15.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(15, 960);
++    continuation_block_search(15, 960);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_2.cpp
++++ b/sum_product_tree/block_search_2.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(2, 5760);
++    continuation_block_search(2, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_3.cpp
++++ b/sum_product_tree/block_search_3.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(3, 5760);
++    continuation_block_search(3, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_4.cpp
++++ b/sum_product_tree/block_search_4.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(4, 5760);
++    continuation_block_search(4, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_5.cpp
++++ b/sum_product_tree/block_search_5.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(5, 5760);
++    continuation_block_search(5, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_6.cpp
++++ b/sum_product_tree/block_search_6.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(6, 5760);
++    continuation_block_search(6, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_7.cpp
++++ b/sum_product_tree/block_search_7.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(7, 5760);
++    continuation_block_search(7, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_8.cpp
++++ b/sum_product_tree/block_search_8.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(8, 5760);
++    continuation_block_search(8, 5760);
+     return 0;
+ }
+--- a/sum_product_tree/block_search_9.cpp
++++ b/sum_product_tree/block_search_9.cpp
+@@ -18,6 +18,6 @@
+ #include "search_library.h"
+ 
+ int main() {
+-    initial_block_search(9, 5760);
++    continuation_block_search(9, 5760);
+     return 0;
+ }

@@ -1,0 +1,312 @@
+--- a/sum_product_tree/main.cpp
++++ b/sum_product_tree/main.cpp
+@@ -16,9 +16,9 @@
+ constexpr double pi { 3.1415926535897932384626433832795028841971 };
+ 
+ 
+-// Defining complex numbers with `std::complex<double>`
+ typedef std::complex<double> complex;
+ 
++
+ // Helper function to create complex numbers from an angle
+ complex c(const double & angle) {
+ 
+@@ -38,29 +38,125 @@ std::pair<complex, double> r_c(const int & l, const int & r, const int & m) {
+     return std::make_pair(z, z_abs);
+ }
+ 
+-// Iterative function to calculate sum product
+-std::pair<complex, double> iterative_sum_product(const int & n, const int & k, const int & m) {
++void generate_values_to_list(const int & word_length, const int & k, const int & m, std::vector<std::vector<std::pair<complex, double>>> & value_list) {
+ 
+-    std::stack<std::tuple<int, int, int>> call_stack;
++    for (int zeros { 0 }; zeros <= word_length; ++zeros) {
++
++        for (int ones { 0 }; ones <= word_length - zeros; ++ones) {
++
++            value_list[zeros][ones] = r_c(zeros - k, ones + 1, m);
++        }
++    }
++
++}
++
++
++std::pair<int, int> zeros_and_one_in_k_bits(const int & src, const int & len) {
++
++    int zeros { 0 };
++
++    int ones { 0 };
++
++    for (int shift { 0 }; shift <= len - 1; ++shift ) {
++
++        if (src & (1 << shift)) {
++
++            ++ones;
++        }
++        else {
++
++            ++zeros;
++        }
++    }
++    return {zeros, ones};
++}
++
++// Iterative function to calculate sum product
++std::pair<complex, double> iterative_sum_product_binary(const int & S, const std::vector<std::vector<std::pair<complex, double>>> & value_list) {
+ 
+-    call_stack.push({0, 0, 0}); // Initial state
+ 
+     // The map to store computed values
+-    std::map<std::tuple<int, int, int>, std::pair<complex, double>> computed_values;
+ 
+-    std::vector<std::vector<std::pair<complex, double>>> value_list(n, std::vector<std::pair<complex, double>>(n));
++    int last_upper { (1 << ( S - 1)) - 1};
++
++    //std::vector<std::vector<std::tuple<complex, double>>> computed_values(S + 1, std::vector<std::tuple<complex, double>>(last_upper + 1));
++    std::vector<std::tuple<complex, double>> computed_values(last_upper + 1);
++
++
++
++    // z, |w|, depth, node
++
++    // Precompute parents of the leaf nodes
++
++    for (int m { 0 }; m <= last_upper; ++m) {
+ 
+-    // Precompute the values for l and r
++        int l { 2 * m };
+ 
+-    for (int r { 0 }; r < n; ++r) {
++        int r { 2 * m + 1};
+ 
+-        for (int l { 0 }; l < n; ++l) {
++        int parent { m };
++
++        auto [l_zeros, l_ones] { zeros_and_one_in_k_bits(l, S) };
++
++        auto [r_zeros, r_ones] { std::make_pair(l_zeros - 1, l_ones + 1)};
++
++        auto [parent_zeros, parent_ones] { std::make_pair(l_zeros - 1, l_ones)};
++
++        auto [l_z, l_abs] { value_list[l_zeros][l_ones] };
++
++        auto [r_z, r_abs] { value_list[r_zeros][r_ones] };
++
++        auto [parent_z, parent_abs] { value_list[parent_zeros][parent_ones] };
++
++        computed_values[m] = { parent_z * (l_z + r_z), parent_abs * (l_abs + r_abs)};
++
++    }
++
++    for (int depth { S - 1}; depth >= 1; --depth) {
++
++        int upper { (1 << ( depth - 1)) - 1 };
++
++        for (int m { 0 }; m <= upper; ++m) {
++
++            int l { 2 * m };
++
++            int r { 2 * m + 1};
++
++            int parent { m };
++
++            auto [parent_zeros, parent_ones] { zeros_and_one_in_k_bits(parent, depth - 1)};
++
++            auto [l_z, l_abs] { computed_values[l] };
++
++            auto [r_z, r_abs] { computed_values[r] };
++
++            auto [parent_z, parent_abs] { value_list[parent_zeros][parent_ones] };
++
++            computed_values[m] = { parent_z * (l_z + r_z), parent_abs * (l_abs + r_abs)};
+ 
+-            value_list[r][l] = r_c(l - k, r + 1, m);
+         }
+     }
+ 
+-    const int stop_depth { n - 1 };
++
++    const double div { std::pow(4, S) };
++
++    auto [z, z_abs] { computed_values[0] };
++
++    return {z / div, z_abs / div};
++
++}
++
++// Iterative function to calculate sum product
++std::pair<complex, double> iterative_sum_product(const int & S, const std::vector<std::vector<std::pair<complex, double>>> & value_list) {
++
++    std::stack<std::tuple<int, int, int>> call_stack;
++
++    call_stack.push({0, 0, 0}); // Initial state
++
++    // The map to store computed values
++    std::map<std::tuple<int, int, int>, std::pair<complex, double>> computed_values;
++
++    const int stop_depth { S };
+ 
+     while (!call_stack.empty()) {
+         auto [current_depth, l, r] = call_stack.top();
+@@ -74,8 +170,10 @@ std::pair<complex, double> iterative_sum_product(const int & n, const int & k, c
+             }
+         } else {
+ 
+-            auto left_child { std::make_tuple(current_depth + 1, l + 1, r) };
+-            auto right_child { std::make_tuple(current_depth + 1, l, r + 1) };
++            int child_depth { current_depth + 1};
++
++            auto left_child { std::make_tuple(child_depth, l + 1, r) };
++            auto right_child { std::make_tuple(child_depth, l, r + 1) };
+ 
+             if (computed_values.find(left_child) != computed_values.end() &&
+                 computed_values.find(right_child) != computed_values.end()) {
+@@ -85,6 +183,7 @@ std::pair<complex, double> iterative_sum_product(const int & n, const int & k, c
+                 auto [z_r, z_r_abs] { computed_values[right_child] };
+ 
+                 computed_values[{current_depth, l, r}] = {z * (z_l + z_r), z_abs * (z_l_abs + z_r_abs)};
++
+             } else {
+ 
+                 call_stack.push({current_depth, l, r});
+@@ -105,7 +204,7 @@ std::pair<complex, double> iterative_sum_product(const int & n, const int & k, c
+ //  Since the total sum is equal to 2 * the top node (since the product is over the n - 1 prefixes of words of length n)
+ //  and the division is given by 2^(n) * 2* (n - 1), we can include the factor of two
+ //  in the division and set div = 2^(2n - 2) = 4^(n - 1)
+-    const double div { std::pow(4, n - 1) };
++    const double div { std::pow(4, S) };
+ 
+     auto [z, z_abs] { computed_values[{0, 0, 0}] };
+ 
+@@ -114,35 +213,68 @@ std::pair<complex, double> iterative_sum_product(const int & n, const int & k, c
+ 
+ int main() {
+ 
+-    constexpr int S { 10 };
++    constexpr int S { 13 };
++
++    constexpr int multiplier { 3 };
+ 
+-    int upper_bound { int (std::pow(3, S - 1)) };
++    int upper_bound { int (std::pow(multiplier, S - 1)) };
+ 
+-    std::vector<std::pair<int, std::pair<complex, double>>> value_list;
++    std::vector<std::pair<int, std::pair<complex, double>>> computations;
++    std::vector<std::pair<int, std::pair<complex, double>>> binary_computations;
++
++
++
++    constexpr int word_length { S + 1};
++
++    std::vector<std::vector<std::pair<complex, double>>> value_list(word_length, std::vector<std::pair<complex, double>>(word_length));
++
++
++    auto iterative_start { std::chrono::high_resolution_clock::now() };
+ 
+-    auto start { std::chrono::high_resolution_clock::now() };
+ 
+     for (int multiple { 0 }; multiple <= upper_bound; ++multiple) {
+ 
+-        int i { 3 * multiple + 1};
++        for (int r { 1 }; r < multiplier; ++r) {
+ 
+-        int j {3 * multiple + 2};
++            int m { multiple * multiplier + r};
+ 
+-        auto ret_1 { std::make_pair(i, iterative_sum_product(S, S, i))};
++            generate_values_to_list(S, S, m, value_list);
+ 
+-        auto ret_2 { std::make_pair(j, iterative_sum_product(S, S, j))};
++            computations.push_back(std::make_pair(m, iterative_sum_product(S, value_list)));
++        }
++    }
++    auto iterative_end { std::chrono::high_resolution_clock::now() };
+ 
+-        value_list.push_back(ret_1);
++    const std::chrono::duration<double, std::milli> iterative_duration {iterative_end - iterative_start};
+ 
+-        value_list.push_back(ret_2);
++    std::cout << "Number of values computed with iterative = " << computations.size() << "\n";
++
++    std::cout << "Iterative computation took = " << iterative_duration.count() << " milliseconds\n";
++
++    auto binary_start { std::chrono::high_resolution_clock::now() };
++
++    for (int multiple { 0 }; multiple <= upper_bound; ++multiple) {
++
++        for (int r { 1 }; r < multiplier; ++r) {
++
++            int m { multiple * multiplier + r};
++
++            generate_values_to_list(S, S, m, value_list);
++
++            binary_computations.push_back(std::make_pair(m, iterative_sum_product_binary(S, value_list)));
++
++        }
+     }
+-    auto end { std::chrono::high_resolution_clock::now() };
++    auto binary_end { std::chrono::high_resolution_clock::now() };
++
++    const std::chrono::duration<double, std::milli> binary_duration {iterative_end - iterative_start};
++
++    std::cout << "Number of values computed with binary = " << computations.size() << "\n";
+ 
+-    const std::chrono::duration<double, std::milli> duration {end - start};
++    std::cout << "Binary computation took = " << binary_duration.count() << " milliseconds\n";
+ 
+-    std::cout << "Number of values computed = " << value_list.size() << "\n";
+ 
+-    std::cout << "Computation of the values took = " << duration.count() << " milliseconds\n";
++    std::cout << "With the traditional algorithm:\n";
+ 
+     int max_complex_ind { 0} ;
+ 
+@@ -152,7 +284,47 @@ int main() {
+ 
+     double max_abs { -1 };
+ 
+-    for (auto & elem: value_list) {
++    for (auto & elem: computations) {
++
++        auto ind {std::get<0>(elem)};
++
++        auto pair {std::get<1>(elem)};
++
++        complex z {std::get<0>(pair)};
++
++        double abs {std::get<1>(pair)};
++
++        if (std::isgreater(std::abs(z), std::abs(max_complex_by_abs))) {
++
++            max_complex_by_abs = z;
++
++            max_complex_ind = ind;
++        }
++
++        if (std::isgreater(abs, max_abs)) {
++
++            max_abs = abs;
++
++            max_abs_ind = ind;
++        }
++    }
++
++    std::cout << "Maximum complex number by modulus is z = " << max_complex_by_abs << " with |z| = " << std::abs(max_complex_by_abs) << " with value m = " << max_complex_ind << "\n";
++
++    std::cout << "Maximum modulus is |w| = " << max_abs << " with m = " << max_complex_ind << "\n";
++
++
++    std::cout << "With the binary based algorithm:\n";
++
++    max_complex_ind = 0;
++
++    max_complex_by_abs = 0;
++
++    max_abs_ind = 0;
++
++    max_abs = -1;
++
++    for (auto & elem: binary_computations) {
+ 
+         auto ind {std::get<0>(elem)};
+ 

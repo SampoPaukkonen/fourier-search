@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --job-name=block_search_1.job
+#SBATCH -M ukko
+#SBATCH -o ./Run_datas/Logs/block_search_1-%j.txt
+#SBATCH -e block_search_1_error-%j.txt
+#SBATCH -p short,medium
+#SBATCH -c 128
+#SBATCH -t 2-00:00:00
+#SBATCH --mem=300G
+
+module purge
+module load GCC/13.2.0
+module load MPFR/4.2.1-GCCcore-13.2.0
+
+g++ search_library.cpp block_search_1.cpp -o bs1 -fopenmp -std=c++20 -O3 -lmpfr -lgmp -lgmpxx -I"$MPFR_CXX_INCLUDE"
+srun -c 128 ./bs1
+
